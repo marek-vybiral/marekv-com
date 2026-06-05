@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marek Vybíral</title>
+  <meta name="description" content="Marek Vybíral — personal site.">
+  <meta property="og:title" content="Marek Vybíral">
+  <meta property="og:description" content="Marek Vybíral — personal site.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://marekv.com/">
+  <meta property="og:site_name" content="marekv.com">
+  <script>
+    // Apply saved theme before paint to avoid a flash. OS preference still
+    // wins when nothing is saved.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="masthead-text">
+        <h1 class="name">Hi, I'm Marek</h1>
+        <p class="tagline">software engineer &amp; founder</p>
+      </div>
+      <button class="sigil" type="button" aria-label="expand kanwas to full screen">
+        <canvas class="sigil-canvas"></canvas>
+      </button>
+    </header>
+
+    <section class="intro">
+      <p>
+        I build and grow things. Mostly digital.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-label">Writing</h2>
+      <ul class="posts">
+        <li>
+          <a class="post-link" href="/writing/the-90-percent-piano.html">
+            <span class="post-title">The 90% piano</span>
+          </a>
+        </li>
+        <li>
+          <a class="post-link" href="/writing/taste.html">
+            <span class="post-title">What is taste?</span>
+          </a>
+        </li>
+        <li>
+          <a class="post-link" href="/writing/system-3.html">
+            <span class="post-title">System 3</span>
+          </a>
+        </li>
+        <li>
+          <a class="post-link" href="/writing/temperature.html">
+            <span class="post-title">Temperature is not creativity</span>
+          </a>
+        </li>
+        <li>
+          <a class="post-link" href="/writing/gradient-descent.html">
+            <span class="post-title">Product-market fit is gradient descent</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-label">Selected work</h2>
+      <ul class="work">
+        <li>
+          <span class="work-year">2026</span>
+          <a class="work-link" target="_blank" rel="noopener" href="https://loisa.ai/">loisa.ai</a>
+        </li>
+        <li>
+          <span class="work-year">2025</span>
+          <span class="work-main">
+            <a class="work-link" target="_blank" rel="noopener" href="https://kanwas.ai/">kanwas.ai</a>
+            <a class="work-badge" target="_blank" rel="noopener" href="https://www.producthunt.com/products/kanwas">#1 Product of the Day</a>
+          </span>
+        </li>
+        <li>
+          <span class="work-year">2025</span>
+          <a class="work-link" target="_blank" rel="noopener" href="https://gtowizard.com/pokerarena">gtowizard.com/pokerarena</a>
+        </li>
+        <li>
+          <span class="work-year">2024</span>
+          <a class="work-link" target="_blank" rel="noopener" href="https://www.revuu.me/">revuu.me</a>
+        </li>
+        <li>
+          <span class="work-year">2023</span>
+          <a class="work-link" target="_blank" rel="noopener" href="https://www.veed.io/magic-cut">veed.io/magic-cut</a>
+        </li>
+        <li>
+          <span class="work-year">2021</span>
+          <span class="work-main">
+            <a class="work-link" target="_blank" rel="noopener" href="https://web.archive.org/web/20220126163933/https://www.getwelder.com/">getwelder.com</a>
+            <a class="work-badge" target="_blank" rel="noopener" href="https://cc.cz/cesky-startup-welder-promenil-upravu-videa-na-detsky-snadnou-cinnost-ted-ho-koupila-londynska-firma-za-miliony-dolaru/">Acquired</a>
+          </span>
+        </li>
+        <li>
+          <span class="work-year">2018</span>
+          <a class="work-link" target="_blank" rel="noopener" href="https://www.twisto.cz/vychytavky/fyzicka-karta/">twisto.cz</a>
+        </li>
+        <li>
+          <span class="work-year">2017</span>
+          <a class="work-link" target="_blank" rel="noopener" href="https://leons.cz/">leons.cz</a>
+        </li>
+        <li>
+          <span class="work-year">2015</span>
+          <span class="work-main">
+            <a class="work-link" target="_blank" rel="noopener" href="https://web.archive.org/web/20160311074747/http://socialkit.madebysource.com/">madebysource.com</a>
+            <a class="work-badge" target="_blank" rel="noopener" href="https://avocode.com/">Acquired</a>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-label">Elsewhere</h2>
+      <ul class="links">
+        <li>
+          <span class="link-kind">email</span>
+          <span class="cipher" data-ct="BQwoBAkbDQIeRwsGBQ==">
+            <button type="button" class="cipher-text" aria-label="email is encrypted — click to reveal">
+              <svg class="cipher-lock" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+            </button>
+            <form class="cipher-puzzle" hidden>
+              <label class="cipher-q" for="cipher-key">Say hi!</label>
+              <input class="cipher-input" id="cipher-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="hi ↵">
+            </form>
+          </span>
+        </li>
+        <li>
+          <span class="link-kind">linkedin</span>
+          <a href="https://www.linkedin.com/in/marek-vybiral/" rel="me noopener" target="_blank">in/marek-vybiral</a>
+        </li>
+        <li>
+          <span class="link-kind">github</span>
+          <a href="https://github.com/marek-vybiral/" rel="me noopener" target="_blank">github.com/marek-vybiral</a>
+        </li>
+        <li>
+          <span class="link-kind">producthunt</span>
+          <a href="https://www.producthunt.com/@marek_vybiral" rel="me noopener" target="_blank">@marek_vybiral</a>
+        </li>
+        <li>
+          <span class="link-kind">twitter</span>
+          <a href="https://x.com/marek_vybiral" rel="me noopener" target="_blank">@marek_vybiral</a>
+        </li>
+        <li>
+          <span class="link-kind">hacker news</span>
+          <a href="https://news.ycombinator.com/user?id=SiNTEx" rel="me noopener" target="_blank">SiNTEx</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>marekv.com</span><span class="sep">·</span><button class="theme-toggle" type="button" aria-label="toggle color theme">◐</button>
+  </footer>
+
+  <div class="kanwas-fs" hidden aria-hidden="true">
+    <canvas class="kanwas-fs-canvas"></canvas>
+    <span class="kanwas-fs-hint">click: next · esc: close</span>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current
+          ? current === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+
+  <script>
+    // Encrypted-email puzzle. The address is XOR'd with a secret keyword and
+    // stored as blurred base64 — never as plaintext. Clicking shows a riddle;
+    // the answer is the key. We XOR-decrypt with whatever the visitor types and
+    // only reveal it if the result is a well-formed address.
+    (function () {
+      document.querySelectorAll('.cipher').forEach(function (el) {
+        var ct = el.getAttribute('data-ct');
+        var btn = el.querySelector('.cipher-text');
+        var form = el.querySelector('.cipher-puzzle');
+        var input = el.querySelector('.cipher-input');
+        if (!ct || !btn || !form || !input) return;
+
+        function decrypt(key) {
+          if (!key) return '';
+          try {
+            var bytes = atob(ct), out = '';
+            for (var i = 0; i < bytes.length; i++) {
+              out += String.fromCharCode(
+                bytes.charCodeAt(i) ^ key.charCodeAt(i % key.length)
+              );
+            }
+            return out;
+          } catch (e) { return ''; }
+        }
+
+        btn.addEventListener('click', function () {
+          btn.hidden = true;
+          form.hidden = false;
+          input.focus();
+        });
+
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var email = decrypt(input.value.trim().toLowerCase());
+          if (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) {
+            var a = document.createElement('a');
+            a.href = 'mailto:' + email;
+            a.textContent = email;
+            el.replaceChildren(a);
+          } else {
+            input.classList.remove('wrong');
+            void input.offsetWidth; // restart the shake animation
+            input.classList.add('wrong');
+            input.select();
+          }
+        });
+      });
+    })();
+  </script>
+
+  <script type="module">
+    // The footer mark is a live render of kanwas — the generative-fabric
+    // engine behind kanwas.ai. Self-contained WebGL2; degrades to a single
+    // static frame when motion is reduced, and bows out silently (leaving the
+    // CSS fallback) if WebGL2 is unavailable. Clicking it expands the engine
+    // to full screen.
+    import { KanwasRenderer } from './kanwas-renderer.js';
+    import { PRESETS } from './kanwas-presets.js';
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Spatial knobs the orb always keeps, whatever preset is showing: denser
+    // folds + calmer grain so the fabric still reads at ~70px. Everything else
+    // (color, lighting, mood) follows the active preset.
+    const ORB_OVERRIDES = {
+      frequency: 0.06, frequency2: 0.14,
+      warpScale: 0.003, sCurveFreq: 0.009,
+      grainIntensity: 5, bloomStrength: 0.55, vignette: 0.3,
+    };
+
+    // Each visit (and refresh) the orb starts on one of these presets at
+    // random. Full-screen cycling still visits every preset.
+    const ORB_START_PRESETS = [1, 5, 8, 10, 11, 12].filter(function (i) { return i < PRESETS.length; });
+    let presetIndex = ORB_START_PRESETS.length
+      ? ORB_START_PRESETS[Math.floor(Math.random() * ORB_START_PRESETS.length)]
+      : 0;
+
+    // — Masthead orb: small, dense folds so the fabric reads at ~70px —
+    let orbRenderer = null;
+    const markCanvas = document.querySelector('.sigil-canvas');
+    if (markCanvas) {
+      try {
+        orbRenderer = new KanwasRenderer(markCanvas, {
+          animate: !reduce,
+          targetFps: 50,
+          knobs: Object.assign({}, PRESETS[presetIndex], ORB_OVERRIDES),
+        });
+        if (!orbRenderer.start()) { orbRenderer = null; markCanvas.remove(); }
+      } catch (e) {
+        orbRenderer = null;
+        markCanvas.remove();
+      }
+    }
+
+    // — Full-screen view: the engine at its native scale, grand folds —
+    const trigger = document.querySelector('.sigil');
+    const overlay = document.querySelector('.kanwas-fs');
+    const fsCanvas = overlay && overlay.querySelector('.kanwas-fs-canvas');
+    // Built lazily on first open, then kept alive (a canvas yields only one
+    // WebGL context, so we stop/resume rather than destroy/recreate).
+    let fsRenderer = null;
+    let fsFailed = false;
+
+    // Knobs morph continuously between presets — the studio's "moving the
+    // knobs" idea: every parameter tweens with smootherstep easing instead of
+    // snapping. Seed is held fixed so the noise field flows without tearing.
+    // currentKnobs tracks the live value so a click mid-transition re-targets
+    // smoothly from wherever the knobs happen to be.
+    const TWEEN_MS = 2600;
+    let currentKnobs = Object.assign({}, PRESETS[presetIndex] || {});
+    let tweenRaf = null;
+
+    function tweenToPreset(target) {
+      if (!fsRenderer) return;
+      if (tweenRaf) { cancelAnimationFrame(tweenRaf); tweenRaf = null; }
+      const from = Object.assign({}, currentKnobs);
+      const keys = Object.keys(target).filter(function (k) { return k !== 'seed'; });
+
+      // Push a tween step to both renderers. The orb keeps its own spatial
+      // knobs (ORB_OVERRIDES) so it stays legible while taking the preset's
+      // color and lighting.
+      function paint(step) {
+        fsRenderer.setKnobs(step);
+        if (orbRenderer) orbRenderer.setKnobs(Object.assign({}, step, ORB_OVERRIDES));
+      }
+
+      if (reduce) {
+        for (const k of keys) currentKnobs[k] = target[k];
+        const snap = {};
+        for (const k of keys) snap[k] = currentKnobs[k];
+        paint(snap);
+        fsRenderer.draw();
+        if (orbRenderer) orbRenderer.draw();
+        return;
+      }
+      const t0 = performance.now();
+      (function tick(now) {
+        const t = Math.min((now - t0) / TWEEN_MS, 1);
+        const ease = t * t * t * (t * (6 * t - 15) + 10); // smootherstep
+        const step = {};
+        for (const k of keys) {
+          const v = from[k] + (target[k] - from[k]) * ease;
+          step[k] = v;
+          currentKnobs[k] = v;
+        }
+        paint(step);
+        tweenRaf = t < 1 ? requestAnimationFrame(tick) : null;
+      })(t0);
+    }
+
+    function closeFs() {
+      if (tweenRaf) { cancelAnimationFrame(tweenRaf); tweenRaf = null; }
+      if (fsRenderer) { try { fsRenderer.stop(); } catch (e) {} }
+      if (overlay) { overlay.hidden = true; overlay.setAttribute('aria-hidden', 'true'); }
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    }
+
+    function openFs() {
+      if (!overlay || !fsCanvas || !overlay.hidden || fsFailed) return;
+      overlay.hidden = false;
+      overlay.setAttribute('aria-hidden', 'false');
+      if (!fsRenderer) {
+        try {
+          fsRenderer = new KanwasRenderer(fsCanvas, {
+            animate: !reduce, targetFps: 60, knobs: PRESETS[presetIndex],
+          });
+          if (!fsRenderer.start()) { fsRenderer = null; fsFailed = true; closeFs(); return; }
+        } catch (e) { fsRenderer = null; fsFailed = true; closeFs(); return; }
+      } else {
+        fsRenderer.resize();
+        if (reduce) fsRenderer.draw(); else fsRenderer.resume();
+      }
+      if (overlay.requestFullscreen) overlay.requestFullscreen().catch(() => {});
+    }
+
+    // — Choosing the next preset in full screen ————————————————————
+    // Two goals pull against each other: pick something visually *near* the
+    // current fold (so the morph isn't a violent jump), and bias toward presets
+    // shown *least recently* (so it keeps exploring). Each candidate is scored
+    // on both and sampled proportionally to the product of the two.
+
+    // Knobs that drive the silhouette of the fold. Color/post knobs (palette,
+    // bloom, grain, vignette…) are excluded so "near" means near in *form*.
+    const SHAPE_KNOBS = [
+      'angle', 'frequency', 'frequency2', 'amplitude2', 'ampMod',
+      'warpAmount', 'warpScale', 'sCurveAmount', 'sCurveFreq', 'heightScale',
+      'lightAngleH', 'lightAngleV',
+    ];
+
+    // Per-knob span across all presets, so distances are scale-invariant —
+    // heightScale (~1000) and frequency (~0.02) otherwise can't be compared.
+    const SHAPE_SPAN = (function () {
+      const span = {};
+      for (const k of SHAPE_KNOBS) {
+        let lo = Infinity, hi = -Infinity;
+        for (const p of PRESETS) {
+          const v = p[k];
+          if (typeof v !== 'number') continue;
+          if (v < lo) lo = v;
+          if (v > hi) hi = v;
+        }
+        span[k] = (hi - lo) || 1;
+      }
+      return span;
+    })();
+
+    function shapeDistance(a, b) {
+      let sum = 0;
+      for (const k of SHAPE_KNOBS) {
+        const d = ((a[k] || 0) - (b[k] || 0)) / SHAPE_SPAN[k];
+        sum += d * d;
+      }
+      return Math.sqrt(sum);
+    }
+
+    // Recency log: pickClock ticks once per selection; lastSeen[i] records the
+    // tick a preset last appeared. Bigger age → shown longer ago → more weight.
+    let pickClock = 0;
+    const lastSeen = Object.create(null);
+    lastSeen[presetIndex] = 0;
+
+    // How hard to favor nearby presets. Larger = stricter "stay similar";
+    // beyond ~3 it mostly skews coverage without taming the rare big jump
+    // (an outlier preset is unavoidably far from everything else).
+    const SIM_BIAS = 3.0;
+
+    function nextPreset() {
+      if (PRESETS.length < 2) return;
+
+      // Distances from the on-screen state to every other preset, and their
+      // mean — used as the similarity scale so it adapts to the preset spread.
+      const dist = [];
+      let dsum = 0, dn = 0;
+      for (let i = 0; i < PRESETS.length; i++) {
+        if (i === presetIndex) { dist.push(0); continue; }
+        const d = shapeDistance(currentKnobs, PRESETS[i]);
+        dist.push(d);
+        dsum += d; dn += 1;
+      }
+      const scale = (dsum / dn) || 1;
+
+      const weights = [];
+      let total = 0;
+      for (let i = 0; i < PRESETS.length; i++) {
+        if (i === presetIndex) { weights.push(0); continue; } // never repeat
+        // similarity: 1 when identical, decaying for far-away shapes.
+        const sim = Math.exp(-(dist[i] / scale) * SIM_BIAS);
+        // novelty: age² — non-linear, so the just-shown ones sit near zero
+        // while unseen presets dominate. (1, 2 → next: 2 is 0, 1 ≈ 0.)
+        const age = (i in lastSeen) ? (pickClock - lastSeen[i]) : (PRESETS.length + 1);
+        const novelty = age * age;
+        const w = sim * novelty;
+        weights.push(w);
+        total += w;
+      }
+
+      let next = presetIndex;
+      if (total > 0) {
+        let r = Math.random() * total;
+        for (let i = 0; i < PRESETS.length; i++) {
+          r -= weights[i];
+          if (r <= 0) { next = i; break; }
+        }
+      } else {
+        // Degenerate (every weight zero) — fall back to a plain non-repeat pick.
+        while (next === presetIndex) next = Math.floor(Math.random() * PRESETS.length);
+      }
+
+      presetIndex = next;
+      lastSeen[next] = ++pickClock;
+      tweenToPreset(PRESETS[presetIndex]);
+    }
+
+    if (trigger && overlay) {
+      trigger.addEventListener('click', openFs);
+      // In the full-screen view, a click advances to the next preset; Escape
+      // (or leaving native fullscreen) closes it.
+      overlay.addEventListener('click', nextPreset);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !overlay.hidden) closeFs();
+      });
+      // If the user leaves native fullscreen (Esc, gesture), tear the overlay down too.
+      document.addEventListener('fullscreenchange', function () {
+        if (!document.fullscreenElement && !overlay.hidden) closeFs();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product-market fit is gradient descent — Marek Vybíral</title>
+  <meta name="description" content="Finding product-market fit is gradient descent on a function you can barely see.">
+  <meta property="og:title" content="Product-market fit is gradient descent">
+  <meta property="og:description" content="Finding product-market fit is gradient descent on a function you can barely see.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://marekv.com/writing/gradient-descent.html">
+  <meta property="og:site_name" content="marekv.com">
+  <script>
+    // Apply saved theme before paint to avoid a flash. OS preference still
+    // wins when nothing is saved.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page article">
+    <a class="article-back" href="/">← marekv.com</a>
+
+    <header class="article-header">
+      <h1 class="article-title">Product-market fit is gradient descent</h1>
+      <p class="article-date">2022-11-06</p>
+    </header>
+
+    <article class="article-body">
+      <p>Anyone who's done machine learning knows gradient descent. You have a function you're trying to minimize. You can't see the whole landscape. You can only feel the slope under your feet. So you take a step downhill. Check the slope again. Step again. Repeat a few million times and you end up in a valley. Not necessarily the deepest valley. Just the one you found by following the local slope from where you started.</p>
+
+      <p>Finding product-market fit works the same way. You have a product and a market. You can't see the whole landscape either. Nobody can. You only know what's happening with your current users, your current positioning, your current price. So you make a change. Check the signal. Revenue moved. Retention didn't. Try something else. Check again.</p>
+
+      <p>Every founder does this. Most don't think of it as optimization, but it is. You're searching for a minimum in a function you can't see, guided by noisy signals, one step at a time. And just like in gradient descent, the step size matters. Pivot every week and you never learn from where you are. Polish the same feature for six months and you're optimizing a dead end.</p>
+
+      <hr>
+
+      <p>For gradient descent to work, the function needs to be differentiable. You need to be able to feel the slope. In machine learning, people spend enormous effort making sure this property holds. Smooth loss functions, careful architectures, tricks to keep gradients flowing.</p>
+
+      <p>The startup function is barely differentiable. The signal is incredibly noisy. You change the pricing and nothing happens. You change it again and half your users leave. You tweak the onboarding and retention jumps, but you also changed the landing page that week so you don't know which one did it. There are flat regions where nothing you do seems to matter, and cliffs where everything moves at once. And the landscape itself keeps shifting under you. Markets change, competitors move, a pandemic hits.</p>
+
+      <p>In ML, that's a nightmare scenario. In startups, that's Tuesday.</p>
+
+      <hr>
+
+      <p>But this isn't just about startups. Zoom out and the same structure is everywhere.</p>
+
+      <p>A company is a function. Thousands of input variables: who you hire, what you build, how you price it, which market you target, how you talk about it. Thousands of output dimensions: revenue, retention, morale, reputation, speed, culture. The relationships between inputs and outputs are non-linear and non-obvious. Hiring a great engineer doesn't add one unit of output. It might change nothing, or it might unblock three teams and shift the whole trajectory. You won't know which until months later.</p>
+
+      <p>A person is a function too. What you work on, who you spend time with, what you read, how you sleep, what you say no to. The outputs are your career, your health, your relationships, your sense of whether any of it means anything. Same properties. Non-linear. Non-obvious. High-dimensional. You're adjusting inputs all the time, hoping the outputs move in the right direction.</p>
+
+      <p>And in every case, you're doing the same thing. Feeling for the slope. Taking a step. Checking what changed. Gradient descent on a function you can barely see, let alone understand.</p>
+
+      <hr>
+
+      <p>Here's where it gets hard. In machine learning, you know your loss function. You defined it. You can compute it exactly, at every step, for every input. The whole system is built around this: you know what you're optimizing for, and you can measure it directly.</p>
+
+      <p>In real life, you almost never can. The thing you actually care about lags behind. Did we build the right product? Ask again in eighteen months. Was that a good hire? Give it a year. Is this the right strategy? You'll find out when the market moves.</p>
+
+      <p>You can't wait that long. So you pick proxies. Revenue instead of value created. Engagement instead of satisfaction. Quarterly growth instead of long-term compounding. And you optimize those, because they're what you can measure now.</p>
+
+      <p>This works until it doesn't. The proxy drifts from the truth, slowly, and the moment it stops meaning what you thought it meant is usually invisible. Because you're watching the proxy. Revenue is up but users are quietly leaving. Engagement is up but people hate the product and can't stop using it. The numbers look like convergence. The reality is divergence. You're descending beautifully into the wrong valley.</p>
+
+      <hr>
+
+      <p>The gradient descent analogy is useful but it flatters the process. It makes finding product-market fit sound systematic. Feel the slope, take a step, converge. In practice, half the landscape is dark. The signals are lagging. The proxies are lying. And sometimes the ground shifts between one step and the next through no fault of your own.</p>
+
+      <p>There is no playbook. If there were, everyone would follow it and PMF would be an engineering problem. It's not. Luck is a real input variable and anyone who's found PMF and tells you otherwise is either lying or didn't notice.</p>
+
+      <p>But luck is not the whole story either. Great artists are luckier than average. Also more prolific, more disciplined, more systematic about their process than most engineers. They produce volume. They iterate fast. They throw away more than they keep. They have taste about what to keep and what to kill. And they've built that taste through years of paying attention to what works and what doesn't.</p>
+
+      <p>Finding product-market fit is the same kind of work. Part engineering, part art, part luck. More similar to making something beautiful than most founders would admit. And more similar to gradient descent than most artists would admit.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span><a href="/">marekv.com</a></span><span class="sep">·</span><button class="theme-toggle" type="button" aria-label="toggle color theme">◐</button>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current
+          ? current === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

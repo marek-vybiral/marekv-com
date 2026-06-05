@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 90% piano — Marek Vybíral</title>
+  <meta name="description" content="A piano that’s 90% in tune isn’t 90% of a good piano — it’s a broken piano. When 90% is plenty, when it’s zero, and when no amount of iterating gets you there.">
+  <meta property="og:title" content="The 90% piano">
+  <meta property="og:description" content="A piano that’s 90% in tune isn’t 90% of a good piano — it’s a broken piano. When 90% is plenty, when it’s zero, and when no amount of iterating gets you there.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://marekv.com/writing/the-90-percent-piano.html">
+  <meta property="og:site_name" content="marekv.com">
+  <script>
+    // Apply saved theme before paint to avoid a flash. OS preference still
+    // wins when nothing is saved.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page article">
+    <a class="article-back" href="/">← marekv.com</a>
+
+    <header class="article-header">
+      <h1 class="article-title">The 90% piano</h1>
+      <p class="article-date">2026-03-09</p>
+    </header>
+
+    <article class="article-body">
+      <p>Imagine a piano that's 90% in tune. How much would a concert pianist pay to rent it? Nothing. It's not 90% of a good piano. It's a broken piano. Even one out-of-tune key in a Chopin nocturne and the whole thing collapses.</p>
+
+      <p>This is how most professional work behaves. Code that's 90% correct crashes. A contract that's 90% right has a clause that costs you millions. Compliance documentation that's 90% complete fails the audit. Value doesn't degrade gracefully with quality. It falls off a cliff.</p>
+
+      <hr>
+
+      <p>But not everything is a Chopin nocturne. Most work lives in a different zone entirely.</p>
+
+      <p>Internal documents, first drafts, research summaries, brainstorming, rough plans. For these, 90% is great. Better done than perfect is genuinely true for a huge portion of daily work, and anyone who insists on perfection across the board is just slow.</p>
+
+      <p>The market figured out something smart here: generate ten variations, let a human pick the best one and fine-tune it. This works. It's fast, it's cheap, and for the majority of tasks the result is good enough. Nobody needs a hand-crafted artisanal status update.</p>
+
+      <p>So 90% is often fine and sometimes it's zero. The interesting question is what happens beyond that.</p>
+
+      <hr>
+
+      <p>Because there's a third category of work where the problem isn't getting to 90% or even 99%. It's that no number of variations gets you there at all.</p>
+
+      <p>Making something that truly stands out. Something novel. Something that moves the needle in a market that's seen everything. You can generate a thousand variations and pick the best one and fine-tune it and the result is still... fine, competent, defensible. Meaning nobody would remember it.</p>
+
+      <p>The gap between competent and extraordinary isn't a quality gap. It's a different kind. Competent comes from doing the expected thing well. Extraordinary comes from a starting point nobody expected. And often you can't iterate your way from one to the other.</p>
+
+      <p>Nowdays most of us spend most of our time in the variation-and-pick zone, and that's correct. That's where most work lives. The mistake is believing you can stay in that mode and occasionally produce something extraordinary by generating more variations. You can't.</p>
+
+      <p>The few things worth making extraordinary require you to stop picking from options and start from somewhere nobody offered you. That's a different skill, a different mode, and a different kind of effort. It's uncomfortable because there's nothing to react to, nothing to evaluate, nothing to fine-tune. Just a blank page and whatever you bring to it.</p>
+
+      <p>Most things deserve 90%. Ship them. A few things deserve everything you have. Pick wisely.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span><a href="/">marekv.com</a></span><span class="sep">·</span><button class="theme-toggle" type="button" aria-label="toggle color theme">◐</button>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current
+          ? current === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

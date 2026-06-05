@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temperature is not creativity — Marek Vybíral</title>
+  <meta name="description" content="Temperature is not creativity.">
+  <meta property="og:title" content="Temperature is not creativity">
+  <meta property="og:description" content="Temperature is not creativity.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://marekv.com/writing/temperature.html">
+  <meta property="og:site_name" content="marekv.com">
+  <script>
+    // Apply saved theme before paint to avoid a flash. OS preference still
+    // wins when nothing is saved.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page article">
+    <a class="article-back" href="/">← marekv.com</a>
+
+    <header class="article-header">
+      <h1 class="article-title">Temperature is not creativity</h1>
+      <p class="article-date">2024-06-27</p>
+    </header>
+
+    <article class="article-body">
+      <p>You're trying to get something creative out of an LLM. The output is competent but predictable. Someone tells you to crank the temperature.</p>
+
+      <p>Temperature is the randomness dial. When a model generates text, it predicts the next word by assigning probabilities to every possible choice. Low temperature means it picks the most likely word almost every time. Safe, predictable. High temperature means it reaches further down the list, picking words it would normally skip. More random. More varied.</p>
+
+      <p>The logic seems obvious. Creativity means surprising, non-obvious output. Temperature makes output more surprising and non-obvious. So temperature is the creativity parameter.</p>
+
+      <p>Research says otherwise.</p>
+
+      <hr>
+
+      <p><a href="https://arxiv.org/abs/2405.00492" target="_blank" rel="noopener">This study</a> tested it directly: "Is Temperature the Creativity Parameter of Large Language Models?" The answer was no. Higher temperature was weakly correlated with novelty, but "higher temperatures do not imply more diversity on the semantic or lexical level." The outputs used different words but circled the same ideas.</p>
+
+      <p>A separate experiment ran 700 autonomous generation-evaluation loops across different temperature settings. Every configuration converged to the same place. The researchers called it "visual elevator music." Pleasant, inoffensive, generic. Temperature didn't matter.</p>
+
+      <hr>
+
+      <p>This makes sense once you see what temperature actually does. It changes how you sample from a distribution. It doesn't change the distribution itself.</p>
+
+      <p>And the distribution is the problem. An LLM's training data is everyone's writing, everyone's ideas, everyone's thinking compressed into a single statistical model. The center of that distribution is the average. Temperature lets you sample from the edges instead of the center. But the edges of an average distribution are just noisier versions of the average. You're not getting non-obvious ideas. You're getting obvious ideas with weird word choices.</p>
+
+      <p>It's like spinning a roulette wheel faster and expecting it to land on a color that isn't on the wheel.</p>
+
+      <hr>
+
+      <p>Creativity isn't randomness. That's the core mistake.</p>
+
+      <p>When a person has a genuinely creative idea, it doesn't come from nowhere. It comes from their specific accumulated experience. A designer who spent a decade in architecture and then moved into software sees connections that a pure software person never would. Not because she's more random. Because her intuition is trained on different material. The ideas feel like they come from nowhere, but they come from everywhere she's been.</p>
+
+      <p>This is why the most creative people tend to have unusual lives. Not by coincidence. Their pattern recognition draws from different context, so it produces different matches. The outputs are non-obvious not because of noise but because the <em>inputs</em> are non-standard.</p>
+
+      <p>Temperature can't simulate this. You can add as much randomness as you want to sampling from a generic distribution. You'll never get the specificity that makes creative ideas actually good. You'll get noise that occasionally, by accident, looks interesting. But interesting-by-accident and creative are not the same thing.</p>
+
+      <hr>
+
+      <p>So if temperature isn't the answer, what is?</p>
+
+      <p>Change the starting point. The model's reasoning is fine. It just starts from the center of the distribution. So don't let it.</p>
+
+      <p>Seed the conversation with things that aren't in the average. Throw in a half-formed analogy. A word that doesn't belong. Describe how the topic makes you <em>feel</em>, not what you think about it. Paste in something unrelated that's been stuck in your head. The messier and more specific to you, the better.</p>
+
+      <p>What you're doing is providing the non-obvious context that the model doesn't have. You're moving the starting point away from generic before the reasoning even begins. The model is still doing what it always does, predicting the most likely next step from where it starts. But now it starts from somewhere only you could have put it.</p>
+
+      <p>Temperature adds noise to the output. You want signal at the input. Your weirdest, most specific, most personal signal. That's what the model can't generate for itself, and no parameter will ever replace it.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span><a href="/">marekv.com</a></span><span class="sep">·</span><button class="theme-toggle" type="button" aria-label="toggle color theme">◐</button>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current
+          ? current === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
