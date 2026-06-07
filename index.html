@@ -175,7 +175,8 @@
 
   <div class="kanwas-fs" hidden aria-hidden="true">
     <canvas class="kanwas-fs-canvas"></canvas>
-    <span class="kanwas-fs-hint">click: next · esc: close</span>
+    <button class="kanwas-fs-close" type="button" aria-label="close full screen">×</button>
+    <span class="kanwas-fs-hint">tap to morph · ✕ to close</span>
   </div>
 
   <script>
@@ -349,6 +350,10 @@
       if (tweenRaf) { cancelAnimationFrame(tweenRaf); tweenRaf = null; }
       if (fsRenderer) { try { fsRenderer.stop(); } catch (e) {} }
       if (overlay) { overlay.hidden = true; overlay.setAttribute('aria-hidden', 'true'); }
+      // Restore the page's scroll (mobile has no native fullscreen, so we lock
+      // it ourselves on open — see openFs).
+      document.documentElement.classList.remove('kanwas-fs-lock');
+      document.body.classList.remove('kanwas-fs-lock');
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
 
@@ -356,6 +361,11 @@
       if (!overlay || !fsCanvas || !overlay.hidden || fsFailed) return;
       overlay.hidden = false;
       overlay.setAttribute('aria-hidden', 'false');
+      // Freeze the page behind the overlay. requestFullscreen below covers
+      // desktop, but iOS has no element fullscreen, so the overlay is a plain
+      // fixed layer — without this the page scrolls underneath it.
+      document.documentElement.classList.add('kanwas-fs-lock');
+      document.body.classList.add('kanwas-fs-lock');
       if (!fsRenderer) {
         try {
           fsRenderer = new KanwasRenderer(fsCanvas, {
@@ -469,10 +479,20 @@
     }
 
     if (trigger && overlay) {
+      const closeBtn = overlay.querySelector('.kanwas-fs-close');
       trigger.addEventListener('click', openFs);
-      // In the full-screen view, a click advances to the next preset; Escape
-      // (or leaving native fullscreen) closes it.
+      // In the full-screen view, a click/tap advances to the next preset; the
+      // ✕ button, Escape, or leaving native fullscreen closes it.
       overlay.addEventListener('click', nextPreset);
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function (e) {
+          e.stopPropagation(); // don't also advance the preset
+          closeFs();
+        });
+      }
+      // Phones have no Esc key and iOS has no element fullscreen, so the overlay
+      // is a plain fixed layer — stop touch-drags from scrolling the page behind.
+      overlay.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !overlay.hidden) closeFs();
       });

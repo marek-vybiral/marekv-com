@@ -673,12 +673,56 @@ a:hover {
   z-index: 1000;
   background: #000;
   cursor: pointer;
+  touch-action: none;          /* no pan/zoom gestures inside the overlay */
+  overscroll-behavior: none;   /* don't chain scroll to the page behind */
 }
 .kanwas-fs[hidden] { display: none; }
 .kanwas-fs-canvas {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+/* While the full-screen art is open, freeze the page behind it. iOS has no
+ * element fullscreen, so the overlay is just a fixed layer over a scrollable
+ * page — this is what actually stops the stray vertical scroll on mobile. */
+html.kanwas-fs-lock,
+body.kanwas-fs-lock {
+  overflow: hidden;
+  height: 100%;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+/* Close affordance — phones have no Esc key, so the overlay needs a visible
+ * exit. 44px target = comfortable tap. Sits clear of notches via safe-area. */
+.kanwas-fs-close {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 26px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.25);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: color 150ms ease, background 150ms ease;
+}
+.kanwas-fs-close:hover,
+.kanwas-fs-close:focus-visible {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  outline: none;
 }
 .kanwas-fs-hint {
   position: absolute;
