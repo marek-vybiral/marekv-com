@@ -697,32 +697,57 @@ body.kanwas-fs-lock {
 /* Close affordance — phones have no Esc key, so the overlay needs a visible
  * exit. 44px target = comfortable tap. Sits clear of notches via safe-area. */
 .kanwas-fs-close {
+  /* Hidden on desktop — Esc closes there. Shown only on touch devices below. */
+  display: none;
   position: absolute;
   top: max(0.75rem, env(safe-area-inset-top));
   right: max(0.75rem, env(safe-area-inset-right));
   width: 44px;
   height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 0;
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 26px;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 0; /* hide the text glyph; the X is drawn from pseudo-elements */
   background: rgba(0, 0, 0, 0.25);
   border: none;
   border-radius: 50%;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
-  transition: color 150ms ease, background 150ms ease;
+  transition: background 150ms ease;
 }
+/* Two crossed bars, centered with translate(-50%) — font-independent. */
+.kanwas-fs-close::before,
+.kanwas-fs-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.7);
+  transition: background 150ms ease;
+}
+.kanwas-fs-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.kanwas-fs-close::after  { transform: translate(-50%, -50%) rotate(-45deg); }
 .kanwas-fs-close:hover,
 .kanwas-fs-close:focus-visible {
-  color: #fff;
   background: rgba(0, 0, 0, 0.45);
   outline: none;
+}
+.kanwas-fs-close:hover::before,
+.kanwas-fs-close:hover::after,
+.kanwas-fs-close:focus-visible::before,
+.kanwas-fs-close:focus-visible::after {
+  background: #fff;
+}
+/* Default (desktop) hint wording; the touch variant is hidden until below. */
+.kanwas-fs-hint-touch { display: none; }
+/* Touch devices (no hover, coarse pointer) get the visible close button
+   and the tap/✕ wording instead of the click/esc wording. */
+@media (hover: none) and (pointer: coarse) {
+  .kanwas-fs-close { display: block; }
+  .kanwas-fs-hint-desktop { display: none; }
+  .kanwas-fs-hint-touch { display: inline; }
 }
 .kanwas-fs-hint {
   position: absolute;
